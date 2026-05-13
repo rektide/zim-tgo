@@ -1,6 +1,6 @@
 # Usage: tgo <project>
 # Attach to (or create) a tmux session for ~/src/<project>.
-# New sessions get: window 0 running $ADE (default: opencode), window 1 as a shell.
+# New sessions get: window 0 running $HARNESS (default: opencode), window 1 as a shell.
 tgo() {
   local project="$1"
   local session="$project"

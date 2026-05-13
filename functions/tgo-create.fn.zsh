@@ -1,13 +1,13 @@
 # Usage: tgo-create <session> [working_dir]
 # Idempotent: safe to run against any tmux session.
 #   - creates session if missing (requires working_dir)
-#   - starts $ADE (default: opencode) in window 0 if pane is at a shell prompt
+#   - starts $HARNESS (default: opencode) in window 0 if pane is at a shell prompt
 #   - creates window 1 if missing
 #   - selects window 0
 tgo-create() {
   local session="$1"
   local project_dir="$2"
-  local ade="${ADE:-opencode}"
+  local harness="${HARNESS:-opencode}"
 
   if [[ -z "$session" ]]; then
     echo "Usage: tgo-create <session> [working_dir]" >&2
@@ -28,17 +28,17 @@ tgo-create() {
     tmux set-option -t "$session" default-path "$project_dir" 2>/dev/null
   fi
 
-  # window 0: ensure it exists, start $ADE if pane is idle
+  # window 0: ensure it exists, start $HARNESS if pane is idle
   local pane_cmd
   if pane_cmd=$(tmux display-message -t "${session}:0" -p '#{pane_current_command}' 2>/dev/null); then
     case "$pane_cmd" in
       *sh)
-        tmux send-keys -t "${session}:0" "$ade" Enter
+        tmux send-keys -t "${session}:0" "$harness" Enter
         ;;
     esac
   else
     tmux new-window -t "${session}:0" -c "$project_dir"
-    tmux send-keys -t "${session}:0" "$ade" Enter
+    tmux send-keys -t "${session}:0" "$harness" Enter
   fi
 
   # window 1: create if missing

@@ -2,7 +2,7 @@
 
 Open or create a tmux session for a project in `~/src/<name>`.
 
-`$ADE` (default: `opencode`) is launched in window 0. A second shell window is created. Focus stays on window 0.
+`$HARNESS` (default: `opencode`) is launched in window 0. A second shell window is created. Focus stays on window 0.
 
 ## Usage
 
@@ -22,7 +22,7 @@ tgo-create <session> [working_dir]
 
 When run against any tmux session it ensures:
 
-- window 0 exists, starts `$ADE` if the pane is idle (sitting at a shell prompt)
+- window 0 exists, starts `$HARNESS` if the pane is idle (sitting at a shell prompt)
 - window 1 exists
 - window 0 is selected
 
@@ -60,4 +60,4 @@ Removes the `# tgo start..end` block from `~/.zshrc`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `ADE` | `opencode` | Editor/IDE launched in window 0 |
+| `HARNESS` | `opencode` | Editor/IDE launched in window 0 |
