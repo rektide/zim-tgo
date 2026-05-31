@@ -1,6 +1,6 @@
 # zim-tgo
 
-Open or create a tmux session for a project in `~/src/<name>`.
+> Open or create a tmux session for a project in `~/src/<name>`.
 
 `$HARNESS` (default: `opencode`) is launched in window 0. A second shell window is created. Focus stays on window 0.
 
